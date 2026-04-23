@@ -72,3 +72,10 @@ CREATE POLICY "Service role full access"
 GRANT ALL ON TABLE public.user_financial_data TO authenticated;
 GRANT ALL ON TABLE public.user_financial_data TO service_role;
 GRANT SELECT ON TABLE public.user_financial_data TO anon;
+
+-- Fix: Add missing Plaid columns (Issue #844)
+ALTER TABLE public.user_financial_data
+ADD COLUMN IF NOT EXISTS plaid_access_token TEXT,
+ADD COLUMN IF NOT EXISTS identity_data JSONB,
+ADD COLUMN IF NOT EXISTS auth_numbers JSONB,
+ADD COLUMN IF NOT EXISTS identity_match JSONB;
